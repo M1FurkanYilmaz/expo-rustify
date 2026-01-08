@@ -1,0 +1,9 @@
+{
+  "platforms": ["apple", "android", "web"],
+  "apple": {
+    "modules": ["ExpoRustifyModule"]
+  },
+  "android": {
+    "modules": ["expo.modules.rustify.ExpoRustifyModule"]
+  }
+}
