@@ -1,4 +1,4 @@
-import { ConfigPlugin, withDangerousMod } from "@expo/config-plugins";
+import * as ConfigPlugins from "@expo/config-plugins";
 import * as fs from "fs";
 import * as path from "path";
 import { withRustifyIos } from "./ios/withRustifyIos";
@@ -15,7 +15,7 @@ export interface RustifyConfig {
   functions: RustFunction[];
 }
 
-export const withRustify: ConfigPlugin<RustifyConfig> = (config, options) => {
+const withRustify = (config: any, options: any) => {
   const { libraryName, functions } = options;
 
   if (!libraryName) {
@@ -23,7 +23,7 @@ export const withRustify: ConfigPlugin<RustifyConfig> = (config, options) => {
   }
 
   // Generate the Rust library structure in the project folder
-  config = withDangerousMod(config, [
+  config = ConfigPlugins.withDangerousMod(config, [
     "ios",
     async (config) => {
       const projectRoot = config.modRequest.projectRoot;
@@ -618,3 +618,5 @@ function mapTypeToJni(type: string): string {
   };
   return typeMap[type] || type;
 }
+
+export default withRustify;

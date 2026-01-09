@@ -27,6 +27,39 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      [
+        "./../app.plugin.js",
+        {
+          "libraryName": "search-engine",
+          "functions": [
+            {
+              "name": "initialize_index",
+              "params": [],
+              "returnType": "string"
+            },
+            {
+              "name": "add_document",
+              "params": [
+                { "name": "title", "type": "string" },
+                { "name": "body", "type": "string" }
+              ],
+              "returnType": "string"
+            },
+            {
+              "name": "search_documents",
+              "params": [{ "name": "query", "type": "string" }],
+              "returnType": "string"
+            },
+            {
+              "name": "get_document_count",
+              "params": [],
+              "returnType": "string"
+            }
+          ]
+        }
+      ]
+    ]
   }
 }
