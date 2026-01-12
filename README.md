@@ -1,3 +1,5 @@
+# DOESNT WORK YET
+
 # expo-rustify
 
 Easily integrate Rust libraries into your Expo React Native project with automatic native bindings generation.
