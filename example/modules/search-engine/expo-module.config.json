@@ -1,0 +1,16 @@
+{
+  "platforms": [
+    "ios",
+    "android"
+  ],
+  "ios": {
+    "modules": [
+      "SearchEngineModule"
+    ]
+  },
+  "android": {
+    "modules": [
+      "expo.modules.search_engine.SearchEngineModule"
+    ]
+  }
+}

@@ -1,73 +1,49 @@
-import { useEvent } from 'expo';
-import ExpoRustify, { ExpoRustifyView } from 'expo-rustify';
-import { Button, SafeAreaView, ScrollView, Text, View } from 'react-native';
+import { ScrollView, Text, StyleSheet } from "react-native";
+import {
+  initialize_index,
+  add_document,
+  search_documents,
+  get_document_count,
+} from "search-engine";
+import { useEffect, useState } from "react";
 
 export default function App() {
-  const onChangePayload = useEvent(ExpoRustify, 'onChange');
+  const [logs, setLogs] = useState<string[]>([]);
+
+  useEffect(() => {
+    const callRustFunc = async () => {
+      try {
+        const r1 = await initialize_index();
+        console.log("Init:", r1);
+
+        const r2 = await add_document("title", "body");
+        console.log("Add:", r2);
+
+        const r3 = await search_documents("parameter");
+        console.log("Search:", r3);
+
+        const r4 = await get_document_count();
+        console.log("Count:", r4);
+
+        setLogs([r1, r2, r3, r4]);
+      } catch (e) {
+        console.error(e);
+      }
+    };
+    callRustFunc();
+  }, []);
 
   return (
-    <SafeAreaView style={styles.container}>
-      <ScrollView style={styles.container}>
-        <Text style={styles.header}>Module API Example</Text>
-        <Group name="Constants">
-          <Text>{ExpoRustify.PI}</Text>
-        </Group>
-        <Group name="Functions">
-          <Text>{ExpoRustify.hello()}</Text>
-        </Group>
-        <Group name="Async functions">
-          <Button
-            title="Set value"
-            onPress={async () => {
-              await ExpoRustify.setValueAsync('Hello from JS!');
-            }}
-          />
-        </Group>
-        <Group name="Events">
-          <Text>{onChangePayload?.value}</Text>
-        </Group>
-        <Group name="Views">
-          <ExpoRustifyView
-            url="https://www.example.com"
-            onLoad={({ nativeEvent: { url } }) => console.log(`Loaded: ${url}`)}
-            style={styles.view}
-          />
-        </Group>
-      </ScrollView>
-    </SafeAreaView>
+    <ScrollView style={styles.container}>
+      <Text style={styles.header}>Module API Example</Text>
+      {logs.map((l, i) => (
+        <Text key={i}>{l}</Text>
+      ))}
+    </ScrollView>
   );
 }
 
-function Group(props: { name: string; children: React.ReactNode }) {
-  return (
-    <View style={styles.group}>
-      <Text style={styles.groupHeader}>{props.name}</Text>
-      {props.children}
-    </View>
-  );
-}
-
-const styles = {
-  header: {
-    fontSize: 30,
-    margin: 20,
-  },
-  groupHeader: {
-    fontSize: 20,
-    marginBottom: 20,
-  },
-  group: {
-    margin: 20,
-    backgroundColor: '#fff',
-    borderRadius: 10,
-    padding: 20,
-  },
-  container: {
-    flex: 1,
-    backgroundColor: '#eee',
-  },
-  view: {
-    flex: 1,
-    height: 200,
-  },
-};
+const styles = StyleSheet.create({
+  container: { flex: 1, paddingTop: 60, paddingHorizontal: 20 },
+  header: { fontSize: 20, fontWeight: "bold", marginBottom: 20 },
+});

@@ -1,0 +1,19 @@
+{
+  "name": "search-engine",
+  "version": "1.0.0",
+  "description": "Rust powered Expo Module",
+  "main": "index.ts",
+  "scripts": {
+    "build:ios": "tsx scripts/build-ios.ts",
+    "build:android": "tsx scripts/build-android.ts",
+    "build:all": "npm run build:ios && npm run build:android"
+  },
+  "peerDependencies": {
+    "expo": "*",
+    "react": "*",
+    "react-native": "*"
+  },
+  "devDependencies": {
+    "tsx": "^4.7.0"
+  }
+}

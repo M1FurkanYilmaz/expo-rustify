@@ -1,0 +1,14 @@
+# Rust build artifacts
+/target
+
+# Build outputs
+/ios/*.a
+/ios/*.h
+/android/src/main/jniLibs
+/android/build
+
+# Node
+node_modules/
+
+# OS
+.DS_Store
